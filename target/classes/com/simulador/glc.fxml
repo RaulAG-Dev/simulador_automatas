@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.simulador.controllers.ControladorGLC">
+    <children>
+        <Label text="Configuración de GLC" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+        
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Símbolo Inicial:" minWidth="150"/>
+            <TextField fx:id="campoSimboloInicial" promptText="S" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <Label text="Producciones (S -> aSb | ε) - Una por línea:" />
+        <TextArea fx:id="areaProducciones" prefHeight="150" promptText="S -> aSb | ε" />
+
+        <Button text="Crear GLC" onAction="#crearGLC" />
+
+        <Label text="Prueba de Cadena" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        
+        <HBox spacing="10" alignment="CENTER">
+            <TextField fx:id="campoCadenaPrueba" promptText="Ingrese cadena a probar" />
+            <Button text="Verificar" onAction="#probarCadena" />
+        </HBox>
+
+        <Label text="Derivación:" />
+        <TextArea fx:id="areaDerivacion" prefHeight="200" editable="false" />
+
+        <Button fx:id="primaryButton" text="Volver al Menú" onAction="#irAlMenuPrincipal"/>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

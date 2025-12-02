@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.simulador.controllers.ControladorAFD">
+    <children>
+        <Label text="Configuración del AFD" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+        
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Estados (separados por coma):" minWidth="150"/>
+            <TextField fx:id="campoEstados" promptText="q0,q1,q2" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Alfabeto (caracteres juntos):" minWidth="150"/>
+            <TextField fx:id="campoAlfabeto" promptText="01" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Estado Inicial:" minWidth="150"/>
+            <TextField fx:id="campoEstadoInicial" promptText="q0" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Estados Finales (sep. coma):" minWidth="150"/>
+            <TextField fx:id="campoEstadosFinales" promptText="q2" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <Label text="Transiciones (Origen,Simbolo,Destino) - Una por línea:" />
+        <TextArea fx:id="areaTransiciones" prefHeight="100" promptText="q0,0,q1&#10;q1,1,q2" />
+
+        <Button text="Crear AFD" onAction="#crearAFD" />
+
+        <Label text="Prueba de Cadena" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        
+        <HBox spacing="10" alignment="CENTER">
+            <TextField fx:id="campoCadenaPrueba" promptText="Ingrese cadena a probar" />
+            <Button text="Verificar" onAction="#probarCadena" />
+        </HBox>
+
+        <TextField fx:id="campoResultado" editable="false" alignment="CENTER" style="-fx-font-weight: bold;" />
+
+        <Button fx:id="primaryButton" text="Volver al Menú" onAction="#irAlMenuPrincipal"/>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

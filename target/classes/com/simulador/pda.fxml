@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.simulador.controllers.ControladorAP">
+    <children>
+        <Label text="Configuración del Autómata de Pila (AP)" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+        
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Estados:" minWidth="100"/>
+            <TextField fx:id="campoEstados" promptText="q0,q1" HBox.hgrow="ALWAYS"/>
+            <Label text="Alfabeto Entrada:" minWidth="100"/>
+            <TextField fx:id="campoAlfabetoEntrada" promptText="01" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Alfabeto Pila:" minWidth="100"/>
+            <TextField fx:id="campoAlfabetoPila" promptText="Z01" HBox.hgrow="ALWAYS"/>
+            <Label text="Estado Inicial:" minWidth="100"/>
+            <TextField fx:id="campoEstadoInicial" promptText="q0" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Símbolo Pila Inicial:" minWidth="120"/>
+            <TextField fx:id="campoSimboloInicialPila" promptText="Z" HBox.hgrow="ALWAYS"/>
+            <Label text="Estados Finales:" minWidth="100"/>
+            <TextField fx:id="campoEstadosFinales" promptText="q1" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <Label text="Transiciones (q0,a,Z,q0,AZ) - Una por línea (usa 'e' para epsilon):" />
+        <TextArea fx:id="areaTransiciones" prefHeight="100" promptText="q0,0,Z,q0,AZ&#10;q0,1,A,q1,e" />
+
+        <Button text="Crear PDA" onAction="#crearAP" />
+
+        <Label text="Prueba de Cadena" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        
+        <HBox spacing="10" alignment="CENTER">
+            <TextField fx:id="campoCadenaPrueba" promptText="Ingrese cadena a probar" />
+            <Button text="Verificar" onAction="#probarCadena" />
+        </HBox>
+
+        <Label text="Traza de Ejecución:" />
+        <TextArea fx:id="areaTraza" prefHeight="150" editable="false" />
+
+        <Button fx:id="primaryButton" text="Volver al Menú" onAction="#irAlMenuPrincipal"/>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>
